@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Echelon</title>
+<meta name="description" content="Studio Echelon is an independent strategic advisory practice. Institutional intelligence. Entrepreneurial agility.">
+<meta name="description" content="Studio Echelon is an independent strategic advisory practice in San Francisco. Institutional intelligence. Entrepreneurial agility.">
+<link rel="canonical" href="https://studioechelon.co/">
+<meta property="og:title" content="Studio Echelon">
+<meta property="og:description" content="Studio Echelon is an independent strategic advisory practice in San Francisco. Institutional intelligence. Entrepreneurial agility.">
+<meta property="og:url" content="https://studioechelon.co/">
+<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 role=%22img%22 aria-label=%22Studio Echelon monogram%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22#0B0B0B%22/%3E%3Cpath fill=%22#F8F5EE%22 d=%22M34.1162109375 72.5166015625Q30.23046875 72.5166015625 27.36669921875 71.3037109375Q24.5029296875 70.0908203125 22.8857421875 67.77734375Q21.2685546875 65.4638671875 21.1337890625 62.162109375H27.041015625Q27.1982421875 63.9140625 28.1416015625 65.08203125Q29.0849609375 66.25 30.634765625 66.82275390625Q32.1845703125 67.3955078125 34.0712890625 67.3955078125Q36.0478515625 67.3955078125 37.56396484375 66.7890625Q39.080078125 66.1826171875 39.93359375 65.09326171875Q40.787109375 64.00390625 40.787109375 62.56640625Q40.787109375 61.263671875 40.03466796875 60.41015625Q39.2822265625 59.556640625 37.92333984375 58.96142578125Q36.564453125 58.3662109375 34.7451171875 57.9169921875L30.94921875 56.9287109375Q26.7490234375 55.8505859375 24.40185546875 53.671875Q22.0546875 51.4931640625 22.0546875 47.9443359375Q22.0546875 44.9794921875 23.6494140625 42.755859375Q25.244140625 40.5322265625 28.0068359375 39.30810546875Q30.76953125 38.083984375 34.2734375 38.083984375Q37.8447265625 38.083984375 40.5400390625 39.3193359375Q43.2353515625 40.5546875 44.75146484375 42.7333984375Q46.267578125 44.912109375 46.3349609375 47.697265625H40.517578125Q40.29296875 45.541015625 38.59716796875 44.36181640625Q36.9013671875 43.1826171875 34.18359375 43.1826171875Q32.296875 43.1826171875 30.93798828125 43.75537109375Q29.5791015625 44.328125 28.84912109375 45.31640625Q28.119140625 46.3046875 28.119140625 47.5849609375Q28.119140625 48.9775390625 28.98388671875 49.8759765625Q29.8486328125 50.7744140625 31.16259765625 51.3134765625Q32.4765625 51.8525390625 33.82421875 52.189453125L36.9462890625 52.998046875Q38.810546875 53.447265625 40.5625 54.1884765625Q42.314453125 54.9296875 43.71826171875 56.06396484375Q45.1220703125 57.1982421875 45.953125 58.8154296875Q46.7841796875 60.4326171875 46.7841796875 62.611328125Q46.7841796875 65.5537109375 45.279296875 67.78857421875Q43.7744140625 70.0234375 40.9443359375 71.27001953125Q38.1142578125 72.5166015625 34.1162109375 72.5166015625Z M52.369140625 58.0V24.533203125H74.111328125V29.5869140625H58.3662109375V38.6162109375H72.943359375V43.6025390625H58.3662109375V52.9462890625H74.201171875V58.0Z%22/%3E%3Cpath d=%22M19 80H45%22 stroke=%22#F8F5EE%22 stroke-width=%224%22 fill=%22none%22/%3E%3Cpath d=%22M45 80L59 66H81%22 stroke=%22#FF4F00%22 stroke-width=%224%22 fill=%22none%22 stroke-linejoin=%22miter%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---- Studio Echelon tokens (definitive palette) ---- */
+:root{color-scheme:light dark;
+--cobalt:#0A31FF;--orange:#FF4F00;--black:#0B0B0B;--cream:#F8F5EE;--silver:#B8BDC5;
+--bg:light-dark(#F8F5EE,#0B0B0B);--ink:light-dark(#0B0B0B,#F8F5EE);
+--soft:light-dark(#4b4a46,#c4c1b9);--tile:light-dark(#EEEAE1,#171716);--rule:light-dark(#dcd8ce,#2a2a28);
+--label:light-dark(#0A31FF,#9aabff);--line:light-dark(#B8BDC5,#55595f);
+--sans:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.01em}
+h1,h2{font-size:clamp(40px,5.4vw,76px);line-height:1.05;letter-spacing:-.025em}
+h3{font-size:22px;line-height:1.35}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.band{padding-block:clamp(72px,10vw,150px);padding-inline:max(24px,1.7vw,env(safe-area-inset-left,0px))}
+.wrap{max-width:1360px;margin-inline:auto}
+.in{max-width:1180px;margin-inline:auto}
+.lab{font:400 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--label);margin-bottom:26px}
+.lab::before{content:"— ";color:var(--orange)}
+.lab.mute{color:#9b9892}
+.sk{position:absolute;left:-999px;top:8px;background:var(--orange);color:#0B0B0B;padding:10px 14px;z-index:99}.sk:focus{left:16px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:clamp(40px,6vw,88px)}
+.half>p{grid-column:2;max-width:34em;font-size:18px;line-height:1.65}
+@media(max-width:760px){.half{grid-template-columns:1fr}.half>p{grid-column:1}}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:#0B0B0B;color:#F8F5EE}
+header .row{display:flex;align-items:center;justify-content:space-between;height:64px;padding-inline:max(24px,1.7vw)}
+.mark{display:inline-flex;align-items:center;color:#F8F5EE;text-decoration:none;line-height:0}.mark .wm{height:40px;width:auto;display:block}@media(max-width:600px){.mark .wm{height:34px}}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a,.hc{font:400 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#d9d6cf;padding:22px 0 20px;border-bottom:2px solid transparent;display:block;transition:color .15s,border-color .15s}
+nav a:hover,.hc:hover{color:#fff}
+nav a[aria-current=true]{color:#fff;border-bottom-color:var(--orange)}
+.menu{display:none;width:48px;height:48px;background:none;border:0;color:inherit;cursor:pointer;margin-right:-12px}
+@media(max-width:900px){nav{display:none;position:absolute;top:100%;left:0;right:0;background:#0B0B0B;padding:0 24px 16px}nav.open{display:block}nav ul{flex-direction:column;gap:0}nav a{padding:14px 0;border-bottom:1px solid #2a2a2a}.menu{display:grid;place-items:center}.hc{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:0;font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn svg{width:15px;height:15px;transition:transform .15s}.btn:hover svg{transform:translateX(3px)}
+.cob{background:var(--cobalt);color:#F8F5EE}.cob:hover{background:#2a4bff}
+.org{background:var(--orange);color:#0B0B0B}.org:hover{background:#ff6a26}
+.out{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.out:hover{background:#F8F5EE;color:#0B0B0B}
+
+/* hero */
+.hero{background:#0B0B0B;color:#F8F5EE;padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(56px,7vw,100px)}
+.hero h1{font-size:clamp(44px,6.2vw,92px);max-width:13em}
+.hero h1 b{display:inline-block;width:.62em;height:.09em;background:var(--orange);margin-left:.18em;vertical-align:.12em}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px);margin-top:clamp(48px,7vw,110px);align-items:end}
+.hgrid figure{margin:0}
+.draw{aspect-ratio:5/4;background:#F8F5EE}
+.draw svg{width:100%;height:100%;display:block}
+figcaption{font:400 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9b9892;margin-top:12px;display:flex;justify-content:space-between;gap:12px}
+.hgrid .txt p{font-size:clamp(19px,1.7vw,24px);line-height:1.5;max-width:30em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hgrid figure{order:2}}
+.draw .grow{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:grow 1.6s cubic-bezier(.2,.7,.2,1) .2s forwards}
+@keyframes grow{to{stroke-dashoffset:0}}
+
+/* philosophy */
+.phil{background:var(--cobalt);color:#F8F5EE}
+.phil .lab{color:#dfe4ff}
+.phil h2{max-width:15em}
+.phil h2 span{color:#c9d1ff}
+.strike{background:#0B0B0B;margin-top:clamp(48px,6vw,88px);padding:clamp(28px,4vw,56px)}
+.strike .big{font-weight:600;font-size:clamp(32px,4.4vw,64px);line-height:1.05;letter-spacing:-.025em;display:flex;flex-wrap:wrap;gap:.1em .35em}
+.strike s{text-decoration-thickness:.07em;color:#F8F5EE}
+.strike em{font-style:normal;color:var(--orange)}
+.strike p{margin-top:18px;color:#d9d6cf;max-width:44em}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:2px}
+.pts div{background:#0826e0;padding:28px}
+.pts h3{font-size:19px;margin-bottom:8px}
+.pts p{color:#dfe4ff;font-size:15.5px}
+@media(max-width:760px){.pts{grid-template-columns:1fr}}
+
+/* tiles (staggered two-column, like an editorial spread) */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:clamp(48px,6vw,80px)}
+.tile{background:var(--tile);padding:clamp(24px,2.4vw,40px);display:flex;flex-direction:column;gap:10px}
+.tiles .tile:nth-child(even){transform:translateY(clamp(0px,2.2vw,32px))}
+.tile .lab{margin:0;font-size:12.5px}
+.tile .lab::before{content:""}
+.tile p{color:var(--soft);font-size:15.5px}
+.tile ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tile li{font:400 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:6px 10px}
+@media(max-width:760px){.tiles{grid-template-columns:1fr}.tiles .tile:nth-child(even){transform:none}}
+
+/* ecosystem */
+.sep{border-top:1px solid var(--rule)}
+.map{position:relative;aspect-ratio:16/9;margin-top:clamp(48px,6vw,80px)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);background:var(--tile);padding:16px 20px;font-size:15.5px;font-weight:600;text-align:center;width:max-content;max-width:220px;line-height:1.3;border-bottom:2px solid transparent;transition:border-color .15s}
+.node:hover,.node:focus-visible,.node.on{border-bottom-color:var(--orange)}
+.node.act::before{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--orange);transform:translateX(-50%)}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0B0B0B;color:#F8F5EE;padding:22px 26px;text-align:center;font-weight:600;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em;z-index:2}
+.core small{display:block;font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:6px;color:#9b9892}
+.p-main{stroke:var(--cobalt);stroke-width:1.5}.p-main.hot{stroke:var(--orange);stroke-width:2.5}
+.p-sup{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
+.note{font:400 12.5px/1.6 var(--mono);color:var(--soft);margin-top:32px;max-width:72ch}
+@media(max-width:760px){.map{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:124px}.node{position:relative;transform:none;left:auto!important;top:auto!important;width:auto;max-width:none;text-align:left;padding:14px;border-left:3px solid var(--cobalt)}.node.act::before{left:-7px;top:50%;transform:translateY(-50%)}.core{top:0;transform:translateX(-50%);width:max-content;max-width:100%}}
+
+/* method: numbered stations joined by an orange line */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(56px,7vw,96px)}
+.st .bar{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.st .num{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--orange);display:grid;place-items:center;font-weight:600;font-size:17px}
+.st .bar i{flex:1;height:2px;background:var(--orange)}
+.st:last-child .bar i{position:relative}
+.st:last-child .bar i::after{content:"";position:absolute;right:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.st .lab{margin-bottom:10px;font-size:12.5px}.st .lab::before{content:""}
+.st h3{font-size:22px;margin-bottom:10px}
+.st p{color:var(--soft);font-size:15.5px}
+@media(max-width:980px){.steps{grid-template-columns:1fr}.st{display:grid;grid-template-columns:44px 1fr;column-gap:20px}.st .bar{grid-row:1/span 3;flex-direction:column;margin:0}.st .bar i{width:2px;flex:1;min-height:40px}.st:last-child .bar i::after{right:-5px;top:auto;bottom:-6px}}
+
+/* practice */
+.fd .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:clamp(48px,6vw,80px);align-items:start}
+.card{background:#0B0B0B;color:#F8F5EE;padding:clamp(28px,3vw,48px);display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:start}
+.card h3{font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.02em}
+.card.solo{display:flex;flex-direction:column;gap:0;align-self:stretch;justify-content:flex-end;min-height:320px}
+.card .role{font:400 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9b9892;margin:0 0 14px}
+.card.solo h3{margin-bottom:16px}
+.card p{color:#d9d6cf}
+.card .em{margin-top:20px;font-size:15px}.card .em a{color:#F8F5EE;text-decoration-color:var(--orange);text-underline-offset:4px}
+.ph{display:inline-block;font:400 11.5px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:0 7px;border:1px dashed currentColor;opacity:.8;margin-left:6px;vertical-align:middle}
+.fd .stack{display:grid;gap:20px}
+@media(max-width:860px){.fd .grid{grid-template-columns:1fr}}
+
+/* territory pills */
+.terr{border-top:1px solid var(--rule);padding:28px 24px}
+.terr .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.terr .lab{margin:0 8px 0 0;font-size:12.5px}
+.terr span{font:400 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 14px}
+
+/* final CTA + contact */
+.fin{background:var(--cobalt);color:#F8F5EE}
+.fin .lab{color:#dfe4ff}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px)}
+.fin h2{font-size:clamp(40px,5vw,72px)}
+.fin .eth{font-size:clamp(20px,1.8vw,24px);color:#dfe4ff;margin-bottom:18px}
+.fin dl{margin:44px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15.5px}
+.fin dt{font:400 12.5px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c9d1ff}
+.fin dd{margin:0}
+form{display:grid;gap:14px;align-self:start}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font:400 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e6e9ff}
+input,select,textarea{font:16px var(--sans);letter-spacing:0;text-transform:none;color:#0B0B0B;background:#F8F5EE;border:0;border-radius:0;padding:13px 14px;min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--orange);outline-offset:0}
+input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #0B0B0B}
+.err{font:500 14px var(--sans);letter-spacing:0;text-transform:none;color:#fff;background:#0B0B0B;padding:4px 8px;justify-self:start}
+.err:empty{display:none}
+.ok{display:none;background:#0B0B0B;color:#F8F5EE;padding:12px 14px;font-size:15px;border-left:3px solid var(--orange)}
+form .btn{justify-self:start;margin-top:6px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:#0B0B0B;color:#d9d6cf;padding:clamp(56px,6vw,88px) max(24px,1.7vw) 28px;font-size:15px}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+footer h3{font:400 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8f8c86;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--orange)}
+.giant{border-top:1px solid #2a2a2a;margin-top:clamp(48px,6vw,80px);padding-top:clamp(32px,4vw,56px);font-weight:600;font-size:clamp(34px,13.4vw,240px);line-height:.9;letter-spacing:-.04em;color:#F8F5EE;text-transform:uppercase;white-space:nowrap;overflow:hidden;font-size:100px}
+.base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,4vw,56px);font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8f8c86}
+@media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.fcols{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.draw .grow{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<a class="sk" href="#main">Skip to content</a>
+
+<header>
+  <div class="row">
+    <a class="mark" href="#main" aria-label="Studio Echelon, home"><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="-2 6 259.81 96" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.458984375 44.494140625Q10.7421875 44.494140625 8.0029296875 43.333984375Q5.263671875 42.173828125 3.716796875 39.9609375Q2.169921875 37.748046875 2.041015625 34.58984375H7.69140625Q7.841796875 36.265625 8.744140625 37.3828125Q9.646484375 38.5 11.12890625 39.0478515625Q12.611328125 39.595703125 14.416015625 39.595703125Q16.306640625 39.595703125 17.7568359375 39.015625Q19.20703125 38.435546875 20.0234375 37.3935546875Q20.83984375 36.3515625 20.83984375 34.9765625Q20.83984375 33.73046875 20.1201171875 32.9140625Q19.400390625 32.09765625 18.1005859375 31.5283203125Q16.80078125 30.958984375 15.060546875 30.529296875L11.4296875 29.583984375Q7.412109375 28.552734375 5.1669921875 26.46875Q2.921875 24.384765625 2.921875 20.990234375Q2.921875 18.154296875 4.447265625 16.02734375Q5.97265625 13.900390625 8.615234375 12.7294921875Q11.2578125 11.55859375 14.609375 11.55859375Q18.025390625 11.55859375 20.603515625 12.740234375Q23.181640625 13.921875 24.6318359375 16.005859375Q26.08203125 18.08984375 26.146484375 20.75390625H20.58203125Q20.3671875 18.69140625 18.7451171875 17.5634765625Q17.123046875 16.435546875 14.5234375 16.435546875Q12.71875 16.435546875 11.4189453125 16.9833984375Q10.119140625 17.53125 9.4208984375 18.4765625Q8.72265625 19.421875 8.72265625 20.646484375Q8.72265625 21.978515625 9.5498046875 22.837890625Q10.376953125 23.697265625 11.6337890625 24.212890625Q12.890625 24.728515625 14.1796875 25.05078125L17.166015625 25.82421875Q18.94921875 26.25390625 20.625 26.962890625Q22.30078125 27.671875 23.6435546875 28.7568359375Q24.986328125 29.841796875 25.78125 31.388671875Q26.576171875 32.935546875 26.576171875 35.01953125Q26.576171875 37.833984375 25.13671875 39.9716796875Q23.697265625 42.109375 20.990234375 43.3017578125Q18.283203125 44.494140625 14.458984375 44.494140625ZM30.000390625 16.822265625V11.98828125H55.480859375V16.822265625H45.61953125V44.0H39.883203125V16.822265625ZM73.06328125 44.47265625Q69.153125 44.47265625 66.23125 43.0009765625Q63.309375 41.529296875 61.698046875 38.9189453125Q60.08671875 36.30859375 60.08671875 32.892578125V11.98828125H65.823046875V32.419921875Q65.823046875 34.41796875 66.7146484375 35.986328125Q67.60625 37.5546875 69.2283203125 38.4462890625Q70.850390625 39.337890625 73.06328125 39.337890625Q75.276171875 39.337890625 76.8982421875 38.4462890625Q78.5203125 37.5546875 79.4119140625 35.986328125Q80.303515625 34.41796875 80.303515625 32.419921875V11.98828125H86.03984375V32.892578125Q86.03984375 36.30859375 84.4177734375 38.9189453125Q82.795703125 41.529296875 79.8845703125 43.0009765625Q76.9734375 44.47265625 73.06328125 44.47265625ZM102.89179687500001 44.0H92.06367187500001V11.98828125H103.10664062500001Q107.87617187500001 11.98828125 111.29218750000001 13.900390625Q114.70820312500001 15.8125 116.54511718750001 19.400390625Q118.38203125000001 22.98828125 118.38203125000001 27.951171875Q118.38203125000001 32.95703125 116.54511718750001 36.5556640625Q114.70820312500001 40.154296875 111.23847656250001 42.0771484375Q107.76875000000001 44.0 102.89179687500001 44.0ZM97.80000000000001 39.037109375H102.61250000000001Q105.96406250000001 39.037109375 108.20917968750001 37.8017578125Q110.45429687500001 36.56640625 111.59296875000001 34.1064453125Q112.73164062500001 31.646484375 112.73164062500001 27.951171875Q112.73164062500001 24.298828125 111.59296875000001 21.849609375Q110.45429687500001 19.400390625 108.25214843750001 18.17578125Q106.05000000000001 16.951171875 102.76289062500001 16.951171875H97.80000000000001ZM129.175390625 11.98828125V44.0H123.4390625V11.98828125ZM148.927734375 44.4296875Q144.716796875 44.4296875 141.38671875 42.474609375Q138.056640625 40.51953125 136.1337890625 36.845703125Q134.2109375 33.171875 134.2109375 28.015625Q134.2109375 22.837890625 136.1337890625 19.1533203125Q138.056640625 15.46875 141.38671875 13.513671875Q144.716796875 11.55859375 148.927734375 11.55859375Q153.1171875 11.55859375 156.4365234375 13.513671875Q159.755859375 15.46875 161.6787109375 19.1533203125Q163.6015625 22.837890625 163.6015625 28.015625Q163.6015625 33.171875 161.6787109375 36.8564453125Q159.755859375 40.541015625 156.4365234375 42.4853515625Q153.1171875 44.4296875 148.927734375 44.4296875ZM148.927734375 39.294921875Q151.52734375 39.294921875 153.5361328125 37.9951171875Q155.544921875 36.6953125 156.68359375 34.1708984375Q157.822265625 31.646484375 157.822265625 28.015625Q157.822265625 24.341796875 156.68359375 21.8173828125Q155.544921875 19.29296875 153.5361328125 17.9931640625Q151.52734375 16.693359375 148.927734375 16.693359375Q146.306640625 16.693359375 144.287109375 18.00390625Q142.267578125 19.314453125 141.1181640625 21.8388671875Q139.96875 24.36328125 139.96875 28.015625Q139.96875 31.646484375 141.1181640625 34.16015625Q142.267578125 36.673828125 144.287109375 37.984375Q146.306640625 39.294921875 148.927734375 39.294921875Z M3.22265625 96.0V63.98828125H24.01953125V68.822265625H8.958984375V77.458984375H22.90234375V82.228515625H8.958984375V91.166015625H24.10546875V96.0ZM43.105859375 96.4296875Q38.894921875 96.4296875 35.586328125 94.474609375Q32.277734375 92.51953125 30.365625 88.845703125Q28.453515625 85.171875 28.453515625 80.015625Q28.453515625 74.837890625 30.3763671875 71.1533203125Q32.29921875 67.46875 35.6185546875 65.513671875Q38.937890625 63.55859375 43.105859375 63.55859375Q45.726953125 63.55859375 48.0150390625 64.2998046875Q50.303125 65.041015625 52.0970703125 66.4697265625Q53.891015625 67.8984375 55.051171875 69.9609375Q56.211328125 72.0234375 56.598046875 74.64453125H50.81875Q50.539453125 73.205078125 49.8626953125 72.109375Q49.1859375 71.013671875 48.176171875 70.2509765625Q47.16640625 69.48828125 45.898828125 69.0908203125Q44.63125 68.693359375 43.191796875 68.693359375Q40.570703125 68.693359375 38.5404296875 70.0146484375Q36.51015625 71.3359375 35.3607421875 73.8603515625Q34.211328125 76.384765625 34.211328125 80.015625Q34.211328125 83.689453125 35.371484375 86.203125Q36.531640625 88.716796875 38.5619140625 90.005859375Q40.5921875 91.294921875 43.1703125 91.294921875Q44.609765625 91.294921875 45.87734375 90.8974609375Q47.144921875 90.5 48.1654296875 89.7373046875Q49.1859375 88.974609375 49.8734375 87.8681640625Q50.5609375 86.76171875 50.81875 85.34375H56.61953125Q56.297265625 87.642578125 55.2123046875 89.6513671875Q54.12734375 91.66015625 52.365625 93.185546875Q50.60390625 94.7109375 48.2728515625 95.5703125Q45.941796875 96.4296875 43.105859375 96.4296875ZM61.483203125 96.0V63.98828125H67.21953125V77.22265625H82.108203125V63.98828125H87.84453125V96.0H82.108203125V82.056640625H67.21953125V96.0ZM93.88984375000001 96.0V63.98828125H114.68671875000001V68.822265625H99.62617187500001V77.458984375H113.56953125000001V82.228515625H99.62617187500001V91.166015625H114.77265625000001V96.0ZM120.13046875 96.0V63.98828125H125.866796875V91.166015625H140.003515625V96.0ZM158.31640625 96.4296875Q154.10546875 96.4296875 150.775390625 94.474609375Q147.4453125 92.51953125 145.5224609375 88.845703125Q143.599609375 85.171875 143.599609375 80.015625Q143.599609375 74.837890625 145.5224609375 71.1533203125Q147.4453125 67.46875 150.775390625 65.513671875Q154.10546875 63.55859375 158.31640625 63.55859375Q162.505859375 63.55859375 165.8251953125 65.513671875Q169.14453125 67.46875 171.0673828125 71.1533203125Q172.990234375 74.837890625 172.990234375 80.015625Q172.990234375 85.171875 171.0673828125 88.8564453125Q169.14453125 92.541015625 165.8251953125 94.4853515625Q162.505859375 96.4296875 158.31640625 96.4296875ZM158.31640625 91.294921875Q160.916015625 91.294921875 162.9248046875 89.9951171875Q164.93359375 88.6953125 166.072265625 86.1708984375Q167.2109375 83.646484375 167.2109375 80.015625Q167.2109375 76.341796875 166.072265625 73.8173828125Q164.93359375 71.29296875 162.9248046875 69.9931640625Q160.916015625 68.693359375 158.31640625 68.693359375Q155.6953125 68.693359375 153.67578125 70.00390625Q151.65625 71.314453125 150.5068359375 73.8388671875Q149.357421875 76.36328125 149.357421875 80.015625Q149.357421875 83.646484375 150.5068359375 86.16015625Q151.65625 88.673828125 153.67578125 89.984375Q155.6953125 91.294921875 158.31640625 91.294921875ZM178.02578125 96.0V63.98828125H184.5140625L195.578515625 81.626953125Q196.266015625 82.72265625 197.039453125 84.1083984375Q197.812890625 85.494140625 198.65078125 87.19140625Q199.08046875 88.09375 199.51015625 89.060546875Q199.445703125 88.1796875 199.402734375 87.27734375Q199.273828125 85.38671875 199.2201171875 83.6787109375Q199.16640625 81.970703125 199.16640625 80.7890625V63.98828125H204.988671875V96.0H198.47890625L188.488671875 80.123046875Q187.543359375 78.59765625 186.70546875 77.115234375Q185.867578125 75.6328125 184.90078125 73.763671875Q184.277734375 72.5390625 183.461328125 71.013671875Q183.547265625 72.388671875 183.61171875 73.677734375Q183.719140625 75.783203125 183.7943359375 77.4375Q183.86953125 79.091796875 183.86953125 80.1015625V96.0Z"/><path d="M173.81 29H225.81" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M225.81 29L253.81 62" stroke="#FF4F00" stroke-width="2.5" fill="none"/></svg></a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#ecosystem">Ecosystem</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#practice">Practice</a></li>
+      </ul>
+    </nav>
+    <a class="hc" href="#contact">Contact</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band hero" aria-labelledby="h1">
+    <div class="wrap">
+      <p class="lab mute">Independent Strategic Advisory</p>
+      <h1 id="h1">Institutional intelligence. Entrepreneurial agility.<b aria-hidden="true"></b></h1>
+      <div class="hgrid">
+        <figure>
+          <div class="draw"><svg id="arch" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Architectural illustration: a concrete atrium where stair flights cross between floors, with a cobalt glass bay and an orange handrail"></svg></div>
+          <figcaption><span>Convergence study — the atrium</span><span>San Francisco, CA</span></figcaption>
+        </figure>
+        <div class="txt">
+          <p>Studio Echelon connects ambitious enterprises and established institutions with the strategic intelligence, specialized expertise, and cross-industry partnerships necessary to accelerate growth and create lasting enterprise value.</p>
+          <div class="ctas">
+            <a class="btn cob" href="#capabilities">Explore Our Capabilities <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a class="btn out" href="#contact">Start a Conversation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band phil" id="philosophy" aria-labelledby="h-phil">
+    <div class="in">
+      <p class="lab">Founding philosophy</p>
+      <h2 id="h-phil">Growth is not a singular discipline. <span>Sustainable enterprise value is created through interconnected ecosystems.</span></h2>
+      <div class="strike">
+        <div class="big" aria-label="Not a singular discipline, but interconnected ecosystems"><s>Singular discipline</s><em>Interconnected ecosystems</em></div>
+        <p>Studio Echelon brings strategy, capital, real assets, brand and partnerships into one line of sight, so each decision strengthens the others.</p>
+      </div>
+      <div class="pts">
+        <div><h3>Institutional rigor</h3><p>The analytical discipline expected by boards, investors and established institutions.</p></div>
+        <div><h3>Entrepreneurial pace</h3><p>Decisions made close to the work, with the urgency of an operator.</p></div>
+        <div><h3>Connected expertise</h3><p>Specialists brought together around one strategy, not handed off between silos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="capabilities" aria-labelledby="h-cap">
+    <div class="in">
+      <p class="lab">Capabilities</p>
+      <h2 id="h-cap">Four advisory practices</h2>
+      <div class="half"><p>Each practice stands on its own. Most engagements draw on two or more, coordinated by a single senior lead.</p></div>
+    </div>
+    <div class="wrap tiles" id="caps"></div>
+  </section>
+
+  <section class="band sep" id="ecosystem" aria-labelledby="h-eco">
+    <div class="in">
+      <p class="lab">Ecosystem</p>
+      <h2 id="h-eco">One strategic partner. An ecosystem of expertise.</h2>
+      <div class="half"><p>Studio Echelon sets the strategy and convenes the right disciplines around it. Hover or focus a discipline to trace its pathway.</p></div>
+    </div>
+    <div class="wrap">
+      <div class="map" id="map"><svg id="mapsvg" aria-hidden="true"></svg><div class="core">Studio Echelon<small>Strategy &amp; orchestration</small></div></div>
+      <p class="note">Shows the disciplines Studio Echelon brings together for an engagement. It does not represent formal partnerships, employees or exclusive affiliations.</p>
+    </div>
+  </section>
+
+  <section class="band sep" id="method" aria-labelledby="h-meth">
+    <div class="in">
+      <p class="lab">The Echelon Method</p>
+      <h2 id="h-meth">Strategy without silos.</h2>
+      <div class="half"><p>Five stages, each ending in a clear decision. Every stage draws on the full ecosystem, rather than handing work from one specialist to the next.</p></div>
+    </div>
+    <div class="wrap steps" id="steps"></div>
+  </section>
+
+  <section class="band sep fd" id="practice" aria-labelledby="h-fd">
+    <div class="in">
+      <p class="lab">The practice</p>
+      <h2 id="h-fd">Senior attention, start to finish.</h2>
+      <div class="half"><p>Studio Echelon is an independent strategic advisory practice based in San Francisco. Every engagement is senior-led, from the first conversation to the final decision.</p></div>
+    </div>
+    <div class="wrap grid">
+      <div class="card solo">
+        <p class="role">Independent Strategic Advisory</p>
+        <h3>Studio Echelon</h3>
+        <p>An independent practice operating across culture, capital and commerce, built to bring the right disciplines to each decision.</p>
+        <p class="em"><a href="mailto:info@studioechelon.co">info@studioechelon.co</a></p>
+      </div>
+      <div class="stack">
+        <div class="tile"><p class="lab">Independent</p><h3>No products to sell</h3><p>Advice is shaped by the client's objectives, not by affiliations or a house methodology looking for a problem.</p></div>
+        <div class="tile"><p class="lab">Senior-led</p><h3>The strategists stay</h3><p>The people who shape the strategy are the people who see it through to execution.</p></div>
+        <div class="tile"><p class="lab">Discreet</p><h3>Confidential by default</h3><p>Client work is treated as confidential unless a client chooses otherwise.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="terr" aria-label="Brand territory"><div class="wrap"><p class="lab">Territory</p><span>Culture</span><span>Capital</span><span>Commerce</span></div></div>
+
+  <section class="band fin" id="contact" aria-labelledby="h-fin">
+    <div class="in fgrid">
+      <div>
+        <p class="lab">Start a conversation</p>
+        <p class="eth">Creating value through convergence.</p>
+        <h2 id="h-fin">What’s your next echelon?</h2>
+        <dl><dt>Email</dt><dd>info@studioechelon.co</dd><dt>Web</dt><dd>studioechelon.co</dd><dt>Studio</dt><dd>San Francisco, California</dd></dl>
+      </div>
+      <form id="form" novalidate aria-label="Start a conversation">
+        <div class="row">
+          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+          <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></label>
+        </div>
+        <div class="row">
+          <label for="f-org">Organization<input id="f-org" name="organization" autocomplete="organization"></label>
+          <label for="f-prac">Area of interest
+            <select id="f-prac" name="practice"><option>Enterprise Growth &amp; Transformation</option><option>Market Expansion &amp; Real Assets</option><option>Brand, Media &amp; Commercial Influence</option><option>Strategic Partnerships &amp; Ecosystem Development</option><option>Not yet defined</option></select>
+          </label>
+        </div>
+        <label for="f-msg">What are you working toward?<textarea id="f-msg" name="message"></textarea></label>
+        <button class="btn org" type="submit">Start a Conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+        <div class="ok" id="ok" role="status">Your email app should open with your message ready to send. If it doesn't, please write to info@studioechelon.co.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><h3>Contact</h3><ul><li>Studio Echelon</li><li>San Francisco, California</li><li><a href="mailto:info@studioechelon.co">info@studioechelon.co</a></li><li>studioechelon.co</li></ul></div>
+    <div><h3>Capabilities</h3><ul><li><a href="#capabilities">Enterprise Growth &amp; Transformation</a></li><li><a href="#capabilities">Market Expansion &amp; Real Assets</a></li><li><a href="#capabilities">Brand, Media &amp; Commercial Influence</a></li><li><a href="#capabilities">Strategic Partnerships &amp; Ecosystem Development</a></li></ul></div>
+    <div><h3>Studio</h3><ul><li><a href="#philosophy">Philosophy</a></li><li><a href="#ecosystem">Ecosystem</a></li><li><a href="#method">Echelon Method</a></li><li><a href="#practice">The practice</a></li></ul></div>
+    <div><h3>Territory</h3><ul><li>Culture. Capital. Commerce.</li></ul></div>
+  </div>
+  <div class="giant" aria-hidden="true">Studio Echelon</div>
+  <div class="base"><span>© <span id="yr"></span> Studio Echelon</span><span>Identity: concept marks pending trademark clearance</span></div>
+</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+
+/* capabilities */
+const caps=[
+ ['Enterprise Growth & Transformation','Clarifying where the next phase of value will come from, then reshaping the organization to capture it.',['Growth strategy','Operating model design','Transformation roadmaps']],
+ ['Market Expansion & Real Assets','Entering new markets and footprints with a clear view of demand, location and capital requirements.',['Market entry','Location & real-asset strategy','Expansion sequencing']],
+ ['Brand, Media & Commercial Influence','Building brand, media and narrative as commercial assets that compound over time.',['Positioning','Media & content strategy','Commercial narrative']],
+ ['Strategic Partnerships & Ecosystem Development','Identifying, structuring and activating the partnerships that extend what one enterprise can do alone.',['Partnership strategy','Alliance structuring','Ecosystem design']]
+];
+document.getElementById('caps').innerHTML=caps.map((c,i)=>`<article class="tile"><p class="lab">0${i+1}</p><h3>${c[0]}</h3><p>${c[1]}</p><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+/* method */
+const steps=[['Diagnose','Establish the real position: market, economics, organization and culture.'],['Architect','Design the strategy and the system of choices that supports it.'],['Mobilize','Align leadership, partners and capital behind the plan.'],['Execute','Turn the plan into operating reality, with clear owners and cadence.'],['Elevate','Measure, refine and identify the next level of opportunity.']];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="st"><div class="bar"><span class="num">${i+1}</span><i></i></div><p class="lab">Stage ${i+1} of 5</p><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+/* ecosystem */
+const nodes=[['Capital & Finance',1],['Real Estate & Expansion',0],['Architecture & Design',0],['Legal & Transactions',0],['Brand, Media & Marketing',1],['Talent & Strategic Partnerships',0]];
+const map=document.getElementById('map'),msvg=document.getElementById('mapsvg');
+nodes.forEach((n,i)=>{const a=-Math.PI/2+i*Math.PI/3+Math.PI/6,d=document.createElement('div');d.className='node'+(n[1]?' act':'');d.tabIndex=0;d.textContent=n[0];d.style.left=(50+Math.cos(a)*37)+'%';d.style.top=(50+Math.sin(a)*39)+'%';map.appendChild(d)});
+const nodeEls=[...map.querySelectorAll('.node')],core=map.querySelector('.core');
+const drawMap=()=>{msvg.innerHTML='';if(innerWidth<=760)return;const r=map.getBoundingClientRect();msvg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+  const c=b=>{const q=b.getBoundingClientRect();return[q.left-r.left+q.width/2,q.top-r.top+q.height/2]};const pts=nodeEls.map(c),cc=c(core);
+  pts.forEach((p,i)=>{const q=pts[(i+1)%6];el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],class:'p-sup'},msvg)});
+  pts.forEach((p,i)=>el('line',{x1:cc[0],y1:cc[1],x2:p[0],y2:p[1],class:'p-main','data-i':i},msvg))};
+const ro=new ResizeObserver(drawMap);ro.observe(map);
+const hot=(i,on)=>{msvg.querySelector(`[data-i="${i}"]`)?.classList.toggle('hot',on);nodeEls[i].classList.toggle('on',on)};
+nodeEls.forEach((n,i)=>{for(const[e,v]of[['mouseenter',1],['mouseleave',0],['focus',1],['blur',0]])n.addEventListener(e,()=>hot(i,!!v))});
+
+/* hero: concrete atrium with stair flights crossing between floors (monochrome, cobalt + orange details) */
+const A=document.getElementById('arch');
+const pg=(pts,f,x)=>el('polygon',Object.assign({points:pts.map(q=>q.map(v=>+(+v).toFixed(1)).join(',')).join(' '),fill:f},x||{}),A);
+const C={sky:'#F4F3EF',wall:'#2b2b2a',slat:'#3a3a38',col:'#c9c7c1',colS:'#a3a19b',slab:'#d4d2cc',under:'#8c8a85',face:'#d9d7d1',faceB:'#b4b2ac',edge:'#efeee9'};
+/* skylight band */
+pg([[0,0],[600,0],[600,34],[0,34]],C.sky);
+for(let x=0;x<=600;x+=40)el('line',{x1:x,y1:0,x2:x,y2:34,stroke:'#B8BDC5','stroke-width':1},A);
+/* far wall: dark, with vertical slats */
+pg([[0,34],[600,34],[600,480],[0,480]],C.wall);
+for(let x=6;x<600;x+=9)el('line',{x1:x,y1:34,x2:x,y2:480,stroke:C.slat,'stroke-width':3},A);
+/* light falling from the skylight */
+pg([[150,34],[450,34],[540,480],[60,480]],'rgba(244,243,239,.10)');
+/* floors */
+const F=[34,176,318,466];
+F.slice(1).forEach(y=>{pg([[0,y],[600,y],[600,y+12],[0,y+12]],C.slab);pg([[0,y+12],[600,y+12],[600,y+18],[0,y+18]],C.under)});
+pg([[0,466],[600,466],[600,480],[0,480]],'#bdbbb5');
+/* cobalt glass at ground level, one bay */
+pg([[398,336],[512,336],[512,466],[398,466]],'#0A31FF');
+for(let x=417;x<512;x+=19)el('line',{x1:x,y1:336,x2:x,y2:466,stroke:'rgba(248,245,238,.35)','stroke-width':1},A);
+pg([[398,336],[512,336],[512,342],[398,342]],'rgba(11,11,11,.35)');
+/* columns */
+const cols=[[34,28],[218,24],[358,24],[548,28]];
+const drawCols=()=>cols.forEach(([x,w])=>{pg([[x,34],[x+w,34],[x+w,466],[x,466]],C.col);pg([[x+w*.62,34],[x+w,34],[x+w,466],[x+w*.62,466]],C.colS)});
+/* a stair flight: parapet face, top edge catching light, darker soffit */
+const flight=(p,q,front)=>{const h=26,t=10;
+  pg([[p[0],p[1]+h],[q[0],q[1]+h],[q[0],q[1]+h+t],[p[0],p[1]+h+t]],front?C.under:'#6f6d69');
+  pg([p,q,[q[0],q[1]+h],[p[0],p[1]+h]],front?C.face:C.faceB);
+  el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:front?C.edge:'#cfcdc7','stroke-width':2},A)};
+/* behind: flights running right-to-left */
+flight([570,300],[150,158],0);flight([570,158],[150,16+34],0);flight([600,448],[300,330],0);
+drawCols();
+/* front: flights running left-to-right, crossing the ones behind */
+flight([30,300],[450,158],1);flight([30,158],[450,50],1);flight([0,448],[300,330],1);
+/* orange handrail on the front flight that crosses mid-atrium */
+const rail=el('line',{x1:30,y1:296,x2:450,y2:154,stroke:'#FF4F00','stroke-width':3,'stroke-linecap':'round',class:'grow'},A);
+rail.style.setProperty('--l',Math.hypot(420,142));
+el('circle',{cx:450,cy:154,r:4.5,fill:'#FF4F00'},A);
+/* figures for scale */
+const fig=(x,y,s)=>{const g=el('g',{fill:'#0B0B0B'},A);el('rect',{x:x,y:y-22*s,width:7*s,height:20*s,rx:3*s},g);el('circle',{cx:x+3.5*s,cy:y-25.5*s,r:3.6*s},g)};
+fig(166,466,1.05);fig(260,318,.9);
+
+
+/* nav */
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded',false);menu.focus()}});
+const links=[...nav.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',a.hash==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.hash);s&&io.observe(s)});
+
+/* form */
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{e.preventDefault();
+  const f=[['f-name','e-name',v=>v.trim()?'':'Please enter your name.'],['f-email','e-email',v=>/^\S+@\S+\.\S+$/.test(v)?'':'Please enter a valid email, such as name@company.com.']];
+  let first=null;for(const[i,eid,chk]of f){const inp=document.getElementById(i),m=chk(inp.value);document.getElementById(eid).textContent=m;inp.setAttribute('aria-invalid',!!m);if(m&&!first)first=inp}
+  if(first){first.focus();return}
+  const g=i=>document.getElementById(i).value.trim(),body=`Name: ${g('f-name')}\nEmail: ${g('f-email')}\nOrganization: ${g('f-org')}\nArea of interest: ${g('f-prac')}\n\n${g('f-msg')}`;
+  location.href='mailto:info@studioechelon.co?subject='+encodeURIComponent('Conversation request from '+g('f-name'))+'&body='+encodeURIComponent(body);
+  document.getElementById('ok').style.display='block'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+/* fit the footer name to the full width */
+const gi=document.querySelector('.giant'),gs=document.createElement('span');gs.textContent=gi.textContent;gi.textContent='';gi.appendChild(gs);
+const fit=()=>{gi.style.fontSize='100px';const w=gs.getBoundingClientRect().width;gi.style.fontSize=Math.floor(100*gi.clientWidth/w*.995)+'px'};
+const fro=new ResizeObserver(fit);fro.observe(gi);document.fonts?.ready.then(fit);
+}
+</script>
+</body>
+</html>
