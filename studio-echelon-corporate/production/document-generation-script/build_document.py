@@ -50,8 +50,18 @@ T, S, C = L.T, L.S, L.C
 
 
 def parse(path: Path):
+    """Read a content file: Markdown as supplied, or the explicit format above.
+
+    Markdown rules: '#' and any '##' before the first article are title lines;
+    a line wholly in *italics* is the subtitle; '##' is an article, '###' a
+    section; 'a.' items are lettered lists; '- ' items are bullet lists;
+    '---' starts a new page; '**bold**' becomes Inter Medium; lines that open
+    with '**' or follow a bold line stay on their own line; a heading starting
+    with EXECUTION keeps everything after it on one page.
+    """
     meta = {"style": "legal", "version": "1.0", "draft": False}
     blocks, para = [], []
+    seen_article = False
 
     def flush():
         if para:
@@ -59,29 +69,68 @@ def parse(path: Path):
             para.clear()
 
     for raw in path.read_text(encoding="utf-8").splitlines():
-        line = raw.rstrip()
-        if not line.strip():
+        line = raw.rstrip().replace("\\_", "_")
+        stripped = line.strip()
+        if not stripped:
             flush(); continue
         if line.startswith("@"):
             flush()
             k, _, v = line[1:].partition(":")
             meta[k.strip()] = v.strip() if v else True
             continue
+        if stripped == "---":
+            flush(); blocks.append(("pagebreak", "")); continue
         m = re.match(r"^(#{1,3}) (.*)$", line)
         if m:
-            flush(); blocks.append(({1: "title", 2: "h1", 3: "h2"}[len(m.group(1))], m.group(2))); continue
+            flush()
+            level, text = len(m.group(1)), m.group(2).strip()
+            if level == 1 or (level == 2 and not seen_article and blocks and blocks[-1][0] == "title"):
+                blocks.append(("title", text)); continue
+            if level == 2:
+                if not seen_article and meta.get("auto_toc", True):
+                    blocks.append(("pagebreak", "")); blocks.append(("toc", "")); blocks.append(("pagebreak", ""))
+                seen_article = True
+                if text.upper().startswith("EXECUTION"):
+                    blocks.append(("execution", ""))
+                blocks.append(("h1", text)); continue
+            blocks.append(("h2", text)); continue
+        if re.match(r"^\*[^*].*[^*]\*$", stripped):
+            flush(); blocks.append(("sub", stripped[1:-1])); continue
         if line.startswith("> "):
             flush(); blocks.append(("sub", line[2:])); continue
         if line.startswith("- "):
             flush(); blocks.append(("li", line[2:])); continue
+        m = re.match(r"^([a-z])\.\s+(.*)$", stripped)
+        if m and not para:
+            blocks.append(("ol", (m.group(1) + ".", m.group(2)))); continue
         if line.startswith("|"):
-            flush(); blocks.append(("tr", [c.strip() for c in line.strip("|").split("|")])); continue
-        m = re.match(r"^\[\[(\w+)(?::\s*(.*))?\]\]$", line.strip())
+            flush()
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+                blocks.append(("align", ["right" if c.endswith(":") else "left" for c in cells]))
+            else:
+                blocks.append(("tr", cells))
+            continue
+        m = re.match(r"^\[\[(\w+)(?::\s*(.*))?\]\]$", stripped)
         if m:
             flush(); blocks.append((m.group(1), m.group(2) or "")); continue
-        para.append(line.strip())
+        if para and (stripped.startswith("**") or para[-1].endswith("**")):
+            flush()
+        if re.match(r"^(By|Date):", stripped):
+            flush(); blocks.append(("signline", stripped)); continue
+        para.append(stripped)
     flush()
     return meta, blocks
+
+
+def add_rich(paragraph, text: str) -> None:
+    """Add text, setting **bold** spans in Inter Medium (never faux bold)."""
+    for i, chunk in enumerate(re.split(r"\*\*(.+?)\*\*", text)):
+        if not chunk:
+            continue
+        r = paragraph.add_run(chunk)
+        if i % 2:
+            L.set_run_font(r._r, L.FONT["medium"])
 
 
 def bookmark(paragraph, name: str, bid: int) -> None:
@@ -96,7 +145,7 @@ def outline(paragraph, level: int) -> None:
     o = OxmlElement("w:outlineLvl"); o.set(qn("w:val"), str(level)); ppr.append(o)
 
 
-def add_toc(doc, entries, pages):
+def add_toc(doc, entries, pages, depth=2):
     """A real TOC field whose cached result already holds the page numbers."""
     width = L.text_width_in()
     p = doc.add_paragraph(style="SE Kicker")
@@ -113,7 +162,7 @@ def add_toc(doc, entries, pages):
         if first:
             r = q.add_run(); fc = OxmlElement("w:fldChar"); fc.set(qn("w:fldCharType"), "begin"); r._r.append(fc)
             r = q.add_run(); it = OxmlElement("w:instrText"); it.set(qn("xml:space"), "preserve")
-            it.text = ' TOC \\o "1-2" \\h \\z \\u '; r._r.append(it)
+            it.text = f' TOC \\o "1-{depth}" \\h \\z \\u '; r._r.append(it)
             r = q.add_run(); fc = OxmlElement("w:fldChar"); fc.set(qn("w:fldCharType"), "separate"); r._r.append(fc)
             first = False
         r = q.add_run(text)
@@ -157,10 +206,26 @@ def build(meta, blocks, out_docx: Path, pages: dict) -> list:
     spacer = doc.add_paragraph(style="Normal")
     spacer.paragraph_format.space_after = Pt(S["masthead_to_title"] - T["body"]["leading"] - S["paragraph_after"])
 
-    entries, bid, keep, table = [], 1, False, None
+    entries, bid, keep, table, aligns = [], 1, False, None, []
     article_n = 0
-    for kind, val in blocks:
-        if kind != "tr":
+    prev_kind = None
+    break_next = None
+    for idx, (kind, val) in enumerate(blocks):
+        if break_next is not None and len(doc.paragraphs) > break_next:
+            doc.paragraphs[break_next].paragraph_format.page_break_before = True
+            break_next = None
+        nxt = blocks[idx + 1] if idx + 1 < len(blocks) else ("", "")
+        if prev_kind is not None and doc.paragraphs:
+            last = doc.paragraphs[-1]
+            # Keep an introducing line with what it introduces, a run of bold
+            # lines together, and the last two items of a list together.
+            if prev_kind == "p" and isinstance(prev_val, str) and (
+                    prev_val.rstrip().endswith(":") or
+                    (prev_val.startswith("**") and prev_val.endswith("**") and kind == "p"
+                     and val.startswith("**"))):
+                last.paragraph_format.keep_with_next = True
+        prev_kind, prev_val = kind, val
+        if kind not in ("tr", "align"):
             table = None
         if kind == "title":
             doc.add_paragraph(val, style="Title").paragraph_format.space_after = Pt(0)
@@ -168,9 +233,12 @@ def build(meta, blocks, out_docx: Path, pages: dict) -> list:
             doc.paragraphs[-1].paragraph_format.space_after = Pt(S["md"]) if doc.paragraphs[-1].style.name == "Title" else doc.paragraphs[-1].paragraph_format.space_after
             doc.add_paragraph(val, style="Subtitle")
         elif kind == "toc":
-            add_toc(doc, [e for e in pages.get("_entries", [])], pages)
+            depth = int(meta.get("toc_depth", 2))
+            add_toc(doc, [e for e in pages.get("_entries", []) if e[0] <= depth], pages, depth)
         elif kind == "pagebreak":
-            doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+            # Applied as "page break before" on the next paragraph, so a page
+            # that ends exactly full never leaves a blank page behind.
+            break_next = len(doc.paragraphs)
         elif kind in ("h1", "h2"):
             style = "Heading 1" if kind == "h1" else "Heading 2"
             if editorial and kind == "h1":
@@ -190,14 +258,45 @@ def build(meta, blocks, out_docx: Path, pages: dict) -> list:
             if keep:
                 p.paragraph_format.keep_with_next = True
         elif kind == "p":
-            p = doc.add_paragraph(val, style="Normal")
-            p.paragraph_format.keep_with_next = keep
-        elif kind == "li":
-            p = doc.add_paragraph("–\t" + val, style="SE List")
+            fact = val.startswith("**") and ":**" in val[:60]
+            p = doc.add_paragraph(style="SE Address" if fact else "Normal")
+            add_rich(p, val)
+            if fact:
+                p.paragraph_format.space_after = Pt(0)
+                if idx and not (blocks[idx - 1][0] == "p" and blocks[idx - 1][1].startswith("**")):
+                    p.paragraph_format.space_before = Pt(S["md"])
+            elif doc.paragraphs[-2].style.name == "SE Address":
+                p.paragraph_format.space_before = Pt(S["md"])
+            p.paragraph_format.keep_with_next = keep or bool(p.paragraph_format.keep_with_next)
+        elif kind == "signline":
+            p = doc.add_paragraph(style="Normal")
+            add_rich(p, val)
+            p.paragraph_format.space_before = Pt(S["signature_gap"])
+            p.paragraph_format.keep_with_next = keep or bool(p.paragraph_format.keep_with_next)
+        elif kind == "ol":
+            p = doc.add_paragraph(style="SE List")
             p.paragraph_format.tab_stops.add_tab_stop(Inches(L.PG["list_hang_in"]))
-            p.paragraph_format.keep_with_next = keep
+            add_rich(p, val[0] + "\t" + val[1])
+            after = blocks[idx + 2][0] if idx + 2 < len(blocks) else ""
+            p.paragraph_format.keep_with_next = keep or (nxt[0] == "ol" and after != "ol")
+        elif kind == "align":
+            aligns = val
+            if table is not None:
+                for row in table.rows:
+                    for ci, cell in enumerate(row.cells):
+                        if ci < len(aligns) and aligns[ci] == "right":
+                            cell.paragraphs[0].alignment = 2
+        elif kind == "li":
+            p = doc.add_paragraph(style="SE List")
+            add_rich(p, "–\t" + val)
+            after = blocks[idx + 2][0] if idx + 2 < len(blocks) else ""
+            if nxt[0] == "li" and after != "li":
+                p.paragraph_format.keep_with_next = True
+            p.paragraph_format.tab_stops.add_tab_stop(Inches(L.PG["list_hang_in"]))
+            p.paragraph_format.keep_with_next = keep or bool(p.paragraph_format.keep_with_next)
         elif kind == "tr":
             if table is None:
+                aligns = []
                 table = doc.add_table(rows=0, cols=len(val))
                 table.style = None
                 tblpr = table._tbl.tblPr
@@ -214,15 +313,16 @@ def build(meta, blocks, out_docx: Path, pages: dict) -> list:
             cs = OxmlElement("w:cantSplit"); trpr.append(cs)
             if header:
                 th = OxmlElement("w:tblHeader"); trpr.append(th)
-            for cell, text in zip(row.cells, val):
+            for ci, (cell, text) in enumerate(zip(row.cells, val)):
                 cp = cell.paragraphs[0]
+                if ci < len(aligns) and aligns[ci] == "right":
+                    cp.alignment = 2
                 cp.style = "SE Notice"
                 cp.paragraph_format.space_before = Pt(S["xs"])
                 cp.paragraph_format.space_after = Pt(S["xs"])
-                r = cp.add_run(text)
-                r.font.color.rgb = L.rgb("ink")
-                if header:
-                    L.set_run_font(r._r, L.FONT["medium"])
+                add_rich(cp, f"**{text}**" if header else text)
+                for r in cp.runs:
+                    r.font.color.rgb = L.rgb("ink")
         elif kind == "execution":
             keep = True
         elif kind == "end":
@@ -236,6 +336,8 @@ def build(meta, blocks, out_docx: Path, pages: dict) -> list:
             for i, line in enumerate(parts):
                 q = doc.add_paragraph(line, style="SE Caption" if i else "SE Signature")
                 q.paragraph_format.keep_with_next = keep or i < len(parts) - 1
+    if break_next is not None and len(doc.paragraphs) > break_next:
+        doc.paragraphs[break_next].paragraph_format.page_break_before = True
     title_ppr = doc.styles["Title"].element.pPr
     if title_ppr is not None and title_ppr.find(qn("w:pBdr")) is not None:
         title_ppr.remove(title_ppr.find(qn("w:pBdr")))
@@ -268,17 +370,31 @@ def page_map(pdf: Path, entries) -> dict:
 
 
 def main() -> None:
-    if len(sys.argv) != 3:
-        sys.exit(__doc__)
-    src, out = Path(sys.argv[1]), Path(sys.argv[2])
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("source", type=Path, help="content file (.md or .se.txt)")
+    ap.add_argument("output", type=Path, help="output path without extension")
+    ap.add_argument("--draft", action="store_true", help='mark as "DRAFT — SUBJECT TO LEGAL REVIEW"')
+    ap.add_argument("--short", help="short title for continuation pages")
+    ap.add_argument("--meta", help="first-page classification line")
+    ap.add_argument("--version", help="footer version")
+    ap.add_argument("--style", choices=("legal", "editorial"))
+    ap.add_argument("--toc-depth", type=int, choices=(1, 2), help="1 = articles only, 2 = articles and sections")
+    args = ap.parse_args()
+    out = args.output
     out.parent.mkdir(parents=True, exist_ok=True)
-    meta, blocks = parse(src)
+    meta, blocks = parse(args.source)
+    for key in ("draft", "short", "meta", "version", "style", "toc_depth"):
+        v = getattr(args, key)
+        if v:
+            meta[key] = v
     docx = out.with_suffix(".docx")
-    # Pass 1 lays the document out with a contents list of the right length,
-    # pass 2 fills in the real page numbers.
+    # Pass 1 lays the document out; later passes fill in the real page numbers
+    # until they stop changing.
     entries = build(meta, blocks, docx, {"_entries": []})
     pages = {"_entries": entries}
-    for _ in range(3):
+    pdf = None
+    for _ in range(4):
         build(meta, blocks, docx, pages)
         pdf = L.to_pdf(docx, out.parent)
         found = page_map(pdf, entries)
