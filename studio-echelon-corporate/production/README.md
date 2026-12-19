@@ -6,7 +6,7 @@ Everything here builds Studio Echelon's corporate documents from one set of styl
 
 ```
 studio-echelon-corporate/
-  governance/      Operating Agreement (draft); Corporate Statement of Purpose pending its source text
+  governance/      Operating Agreement (draft) and Corporate Statement of Purpose
   stationery/      SE_Corporate_Letterhead.docx (editable template) and .pdf
   previews/        PNG previews of each document
   production/
@@ -64,3 +64,14 @@ python3 studio-echelon-corporate/production/document-generation-script/build_doc
     studio-echelon-corporate/governance/SE_Operating_Agreement_DRAFT \
     --draft --short "Operating Agreement" --version 0.1 --toc-depth 1
 ```
+
+## Rebuilding the Statement of Purpose
+
+```
+python3 studio-echelon-corporate/production/document-generation-script/build_document.py \
+    studio-echelon-corporate/production/content/statement-of-purpose.md \
+    studio-echelon-corporate/governance/SE_Corporate_Statement_of_Purpose \
+    --style editorial --short "Statement of Purpose" --meta "Corporate statement" --version 1.0
+```
+
+In the editorial style a line wholly in bold before the body becomes the brand promise (18 pt), and each later bold line becomes a numbered activity with a hairline above it. `[[close]]` in the content file draws the rule before the closing paragraphs.

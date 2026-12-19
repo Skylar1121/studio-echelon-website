@@ -177,6 +177,7 @@ def build(meta, blocks, out_docx: Path, pages: dict) -> list:
     doc = Document()
     L.build_styles(doc)
     L.define_style(doc, "SE TOC", "toc", after=0)
+    L.define_style(doc, "SE Promise", "secondary", after=S["lg"], keep_next=True)
     L.define_style(doc, "SE List", "body", after=S["xs"])
     doc.styles["SE List"].paragraph_format.left_indent = Inches(L.PG["list_hang_in"])
     doc.styles["SE List"].paragraph_format.first_line_indent = Inches(-L.PG["list_hang_in"] + 0.15)
@@ -268,6 +269,15 @@ def build(meta, blocks, out_docx: Path, pages: dict) -> list:
             elif doc.paragraphs[-2].style.name == "SE Address":
                 p.paragraph_format.space_before = Pt(S["md"])
             p.paragraph_format.keep_with_next = keep or bool(p.paragraph_format.keep_with_next)
+        elif kind == "promise":
+            p = doc.add_paragraph(val, style="SE Promise")
+            p.paragraph_format.space_before = Pt(S["md"])
+        elif kind == "close":
+            p = doc.add_paragraph(style="Normal")
+            p.paragraph_format.space_before = Pt(S["xl"])
+            p.paragraph_format.space_after = Pt(S["md"])
+            p.paragraph_format.line_spacing = Pt(1)
+            L.para_border(p, "bottom", L.RULE["article"], "silver", space_pt=0)
         elif kind == "signline":
             p = doc.add_paragraph(style="Normal")
             add_rich(p, val)
@@ -388,6 +398,21 @@ def main() -> None:
         v = getattr(args, key)
         if v:
             meta[key] = v
+    if meta.get("style") == "editorial":
+        # A line wholly in bold is the brand promise before the body starts,
+        # and a numbered activity heading after it.
+        seen_body, shaped = False, []
+        for kind, val in blocks:
+            bold = kind == "p" and re.fullmatch(r"\*\*[^*]+\*\*", val)
+            if bold and not seen_body:
+                shaped.append(("promise", val[2:-2]))
+            elif bold:
+                shaped.append(("h1", val[2:-2]))
+            else:
+                if kind == "p":
+                    seen_body = True
+                shaped.append((kind, val))
+        blocks = shaped
     docx = out.with_suffix(".docx")
     # Pass 1 lays the document out; later passes fill in the real page numbers
     # until they stop changing.

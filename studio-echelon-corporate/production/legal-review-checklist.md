@@ -23,3 +23,11 @@ Working edition: `governance/SE_Operating_Agreement_DRAFT` v0.1, typeset 19 Dece
 - [ ] Signature and date are handwritten on the execution page; no date is filled in in advance.
 - [ ] "DRAFT — SUBJECT TO LEGAL REVIEW" stays in the header until counsel signs off. To produce the clean edition, rebuild without `--draft`.
 - [ ] Trademark clearance for the Studio Echelon name and wordmark (the website notes the marks are concepts pending clearance).
+
+# Review points: Corporate Statement of Purpose
+
+Working edition: `governance/SE_Corporate_Statement_of_Purpose` v1.0, typeset 19 December 2026 from the text Skylar supplied the same day. The wording was not changed. The only addition is a rule before the closing paragraphs. These points are about how the text reads to investors, lenders and grant reviewers.
+
+- [ ] **"Operating" technology.** The "Financial and Property Technology" activity begins "Developing, operating and commercializing proprietary financial technology…". Confirm that no platform is live yet. If none is, consider wording that makes clear these are planned activities, so the statement does not present them as already operating.
+- [ ] **Capital formation.** "Capital Formation and Economic Participation" is already qualified "subject to applicable regulatory requirements". Counsel should confirm that "facilitating … capital access, strategic investment … equity participation" does not describe broker-dealer, funding portal or investment adviser activity.
+- [ ] **Entity wording.** The statement speaks of "Studio Echelon" and "the Company". The footer names Skylevel Ventures LLC as the legal entity. Until the fictitious business name is filed, consider adding one line such as "Studio Echelon is the name under which Skylevel Ventures LLC intends to operate" if this goes to outside parties. That wording would be Skylar's decision; it has not been added.
