@@ -27,6 +27,16 @@ python3 studio-echelon-corporate/production/document-generation-script/build_let
 
 Options: `--version 1.1` sets the footer version, `--short-title "Member resolution"` sets the continuation-page header, `--meta "Formal notice"` sets the first-page classification line. `--specimen` adds a continuation page to the preview so the second-page header can be checked.
 
+## Typesetting a document
+
+```
+python3 studio-echelon-corporate/production/document-generation-script/build_document.py \
+    studio-echelon-corporate/production/content/<name>.se.txt \
+    studio-echelon-corporate/governance/<Output_Name>
+```
+
+The content file holds the wording exactly as supplied, marked up with a few line prefixes (`#` title, `>` subtitle, `##` article, `###` section, `-` list item, `|` table row, `[[toc]]`, `[[pagebreak]]`, `[[execution]] … [[end]]` to keep a signing block on one page, `[[sign: … ]]` for a signature line). The full format is in the script's docstring. The script builds the DOCX, renders the PDF, reads back where each heading landed and fills the contents page numbers, repeating until they are stable. `@draft` puts "DRAFT — SUBJECT TO LEGAL REVIEW" in the first-page header and "DRAFT" on every continuation page. `@style: editorial` gives the Statement of Purpose its numbered, more open treatment.
+
 ## The letterhead
 
 - US Letter, margins 1.0 in left and 0.875 in right (an asymmetric Swiss grid), 1.35 in top, 1.05 in bottom.
