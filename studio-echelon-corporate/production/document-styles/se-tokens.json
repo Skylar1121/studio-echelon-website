@@ -1,0 +1,121 @@
+{
+  "$schema_version": "1.0",
+  "_source": "Studio Echelon brand system (Tokens and scale, 19 December 2026 revision: Inter as the one family across every format), the Canva brand guidelines, and the palette live on studioechelon.co. Hex values are copied from those sources; change them here only after a guidelines change.",
+  "_units": "Type sizes, leading, tracking and rules are in points. Page geometry is in inches. Tracking is in points of letter spacing (Word w:spacing / 20).",
+
+  "color": {
+    "cobalt": "0A31FF",
+    "ink":    "0B0B0B",
+    "cream":  "F8F5EE",
+    "white":  "FFFFFF",
+    "silver": "B8BDC5",
+    "orange": "FF4F00",
+    "soft":   "4B4A46"
+  },
+  "color_roles": {
+    "text": "ink",
+    "secondary_text": "soft",
+    "signature_accent": "cobalt",
+    "header_rule": "cobalt",
+    "hairline": "silver",
+    "decorative_accent_only": "orange",
+    "print_substrate": "white",
+    "digital_edition_substrate": "cream",
+    "_note": "Cobalt is the signature colour and is used only for fine rules and small labels. Orange is never used in formal documents. Body text is always ink on white."
+  },
+
+  "font": {
+    "family": "Inter",
+    "weights": { "light": 300, "regular": 400, "medium": 500, "semibold": 600, "bold": 700 },
+    "word_names": { "regular": "Inter", "medium": "Inter Medium", "semibold": "Inter SemiBold" },
+    "fallback": ["Inter", "Arial", "sans-serif"],
+    "features": ["kern", "liga", "tnum for page numbers and tables"],
+    "license": "SIL Open Font License 1.1: embedding and redistribution permitted. Source: https://github.com/rsms/inter",
+    "web_stack": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif"
+  },
+
+  "type": {
+    "_scale_source": "Report column of the brand scale: hero 40 pt, secondary 18 pt, body 10.5/15 pt, caption 8.5 pt, data 28 pt. Document-only roles are derived from the body size.",
+    "hero":      { "size": 40,   "leading": 42,  "weight": "semibold", "tracking": -1.0 },
+    "data":      { "size": 28,   "leading": 28,  "weight": "bold",     "tracking": -0.5, "numerals": "tabular" },
+    "title":     { "size": 24,   "leading": 28,  "weight": "medium",   "tracking": -0.35 },
+    "secondary": { "size": 18,   "leading": 22,  "weight": "medium",   "tracking": -0.2 },
+    "provision": { "size": 13,   "leading": 18,  "weight": "medium",   "tracking": -0.1 },
+    "body":      { "size": 10.5, "leading": 15,  "weight": "regular" },
+    "subject":   { "size": 10.5, "leading": 15,  "weight": "medium" },
+    "section":   { "size": 10.5, "leading": 15,  "weight": "medium" },
+    "article":   { "size": 10.5, "leading": 15,  "weight": "medium",   "tracking": 0.6, "caps": true },
+    "notice":    { "size": 9.5,  "leading": 14,  "weight": "regular" },
+    "table":     { "size": 9.5,  "leading": 13,  "weight": "regular",  "numerals": "tabular" },
+    "toc":       { "size": 9.5,  "leading": 15,  "weight": "regular" },
+    "caption":   { "size": 8.5,  "leading": 12,  "weight": "regular" },
+    "footer":    { "size": 8,    "leading": 11,  "weight": "regular",  "numerals": "tabular" },
+    "meta":      { "size": 8,    "leading": 11,  "weight": "regular",  "tracking": 0.5, "caps": true },
+    "kicker":    { "size": 7.5,  "leading": 11,  "weight": "medium",   "tracking": 0.9, "caps": true, "color": "cobalt" }
+  },
+
+  "space": {
+    "_units": "points; a 7.5 pt half-line grid locked to the 15 pt body leading",
+    "baseline": 15,
+    "half": 7.5,
+    "xs": 3.75,
+    "sm": 7.5,
+    "md": 15,
+    "lg": 30,
+    "xl": 45,
+    "xxl": 60,
+    "paragraph_after": 7.5,
+    "heading_before": 15,
+    "heading_after": 0,
+    "masthead_to_title": 60,
+    "signature_gap": 45
+  },
+
+  "page": {
+    "size": "US Letter",
+    "size_in": [8.5, 11.0],
+    "margin_left_in": 1.0,
+    "margin_right_in": 0.875,
+    "margin_top_in": 1.35,
+    "margin_bottom_in": 1.05,
+    "header_distance_in": 0.5,
+    "footer_distance_in": 0.42,
+    "columns": 12,
+    "gutter_in": 0.1667,
+    "editorial_column_in": 1.3,
+    "section_hang_in": 0.5,
+    "list_hang_in": 0.35,
+    "_note": "The asymmetric margins (1.0 in left, 0.875 in right) give the Swiss editorial grid its weighted left edge. The 1.3 in editorial column holds labels in the left margin of the text block on the first page."
+  },
+
+  "rules_pt": {
+    "header_first": 0.75,
+    "header_continuation": 0.5,
+    "footer": 0.5,
+    "article": 0.5,
+    "signature_line": 0.5,
+    "_colors": { "header_first": "cobalt", "header_continuation": "silver", "footer": "silver", "article": "silver", "signature_line": "ink" }
+  },
+
+  "masthead": {
+    "asset": "email/studio-echelon-masthead-black.png",
+    "asset_alternate": "email/studio-echelon-masthead-cobalt.png",
+    "pixels": [660, 74],
+    "ink_box_px": [5, 9, 645, 65],
+    "aspect": 8.919,
+    "background": "white (opaque): use on white paper only",
+    "first_page_width_in": 2.0,
+    "continuation_width_in": 1.3,
+    "effective_ppi_first_page": 330,
+    "note": "Single-line wordmark set in Inter, supplied by the brand system. Use as supplied: no redrawing, stretching or recolouring. Ink on white for formal documents; the cobalt file is reserved for digital correspondence."
+  },
+
+  "letterhead": {
+    "footer_identity": ["STUDIO ECHELON", "Skylevel Ventures LLC", "studioechelon.co"],
+    "footer_separator": "   ",
+    "page_number_format": "{page} / {pages}",
+    "first_page_meta_default": "Corporate correspondence",
+    "draft_mark": "DRAFT — SUBJECT TO LEGAL REVIEW",
+    "_guardrails": "Never add an address, telephone number, registration number or DBA status that has not been confirmed. Studio Echelon is the name Skylevel Ventures LLC intends to operate under, subject to registration. It is not a separate entity and is not a registered DBA until that is confirmed."
+  }
+}
