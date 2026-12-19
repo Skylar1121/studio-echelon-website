@@ -10,7 +10,7 @@ Working edition: `governance/SE_Operating_Agreement_DRAFT` v0.1, typeset 19 Dece
 - [ ] **Registered agent.** Section 1.4 names "Northwest Agent". Confirm the agent's exact legal name as shown on the Statement of Information.
 - [ ] **Management.** Section 4.1 says member-managed "consistent with its Articles of Organization". Confirm the Articles (Form LLC-1) chose member management.
 - [ ] **Fictitious business name.** The cover says the Company is "intended to operate under the fictitious business name Studio Echelon" and section 1.2 says "subject to applicable registration requirements". Confirm whether a fictitious business name statement has been filed with the county, and its number and date. Until then, no document should call Studio Echelon a registered DBA.
-- [ ] **Capital contribution.** Schedule A leaves "Initial Capital Contribution" blank, as supplied. Fill it in, or confirm it stays blank, before signing.
+- [x] **Capital contribution.** Schedule A now reads "$2,500", as Skylar confirmed on 19 December 2026. Make sure the Company's records show the same amount and date of contribution.
 - [ ] **Member name.** Confirm "Skylar A. Jones" matches the name on the Articles and on the ID the bank will see.
 - [ ] **Principal office.** Section 1.3 leaves the address to the Member, so none is printed. The bank and the Statement of Information will need one.
 - [ ] **Tax classification.** Section 10.4 treats the Company as a disregarded entity. Confirm no Form 8832 or Form 2553 election has been filed.
@@ -19,7 +19,7 @@ Working edition: `governance/SE_Operating_Agreement_DRAFT` v0.1, typeset 19 Dece
 
 ## Before signing
 
-- [ ] Every intentional blank is kept as a blank: Initial Capital Contribution, By, Date.
+- [ ] Every intentional blank is kept as a blank: By, Date.
 - [ ] Signature and date are handwritten on the execution page; no date is filled in in advance.
 - [ ] "DRAFT — SUBJECT TO LEGAL REVIEW" stays in the header until counsel signs off. To produce the clean edition, rebuild without `--draft`.
 - [ ] Trademark clearance for the Studio Echelon name and wordmark (the website notes the marks are concepts pending clearance).

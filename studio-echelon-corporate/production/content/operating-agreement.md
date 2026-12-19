@@ -383,7 +383,7 @@ Nothing in this Agreement shall override any mandatory provision of applicable l
 | --------------- | ------------------: | --------------: |
 | Skylar A. Jones |                100% |            100% |
 
-**Initial Capital Contribution:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**Initial Capital Contribution:** $2,500
 
 **Additional Contributions:** As reflected in Company records.
 
