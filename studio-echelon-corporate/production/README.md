@@ -6,12 +6,13 @@ Everything here builds Studio Echelon's corporate documents from one set of styl
 
 ```
 studio-echelon-corporate/
-  governance/      Operating Agreement (draft) and Corporate Statement of Purpose  [pending source texts]
+  governance/      Operating Agreement (draft); Corporate Statement of Purpose pending its source text
   stationery/      SE_Corporate_Letterhead.docx (editable template) and .pdf
   previews/        PNG previews of each document
   production/
     document-styles/se-tokens.json        the single source for colour, type, space and page geometry
     document-generation-script/           build scripts that read the tokens
+    content/                              source texts exactly as supplied (Markdown)
     legal-review-checklist.md             facts to confirm before anything is signed
 ```
 
@@ -54,3 +55,12 @@ Edit `se-tokens.json`, then rebuild. Do not hard-code colours or sizes in the sc
 ## Typography note
 
 Inter is the face used on studioechelon.co and the one family named in the brand system revision of 19 December 2026, so the tokens use it. It is licensed under the SIL OFL, which permits embedding; the PDFs embed subsets of Inter Regular and Inter Medium.
+
+## Rebuilding the Operating Agreement
+
+```
+python3 studio-echelon-corporate/production/document-generation-script/build_document.py \
+    studio-echelon-corporate/production/content/operating-agreement.md \
+    studio-echelon-corporate/governance/SE_Operating_Agreement_DRAFT \
+    --draft --short "Operating Agreement" --version 0.1 --toc-depth 1
+```
